@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="walter">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="8.04911692853238E-15 -0.000322717969000796 0.495767491186862"
+        rpy="0 0 0" />
+      <mass
+        value="0.231661200219751" />
+      <inertia
+        ixx="0.0105533688090562"
+        ixy="-4.92117298550753E-08"
+        ixz="-1.64642421112255E-16"
+        iyy="0.0113324829379202"
+        iyz="8.56631088821173E-06"
+        izz="0.000818976553562393" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link_1">
+    <inertial>
+      <origin
+        xyz="1.87103776916331E-10 7.90151277740847E-12 0.677124015953274"
+        rpy="0 0 0" />
+      <mass
+        value="0.113971987373103" />
+      <inertia
+        ixx="2.83137516045485E-05"
+        ixy="2.99882371567228E-09"
+        ixz="-4.48838936263221E-17"
+        iyy="2.62401106893496E-05"
+        iyz="-6.75259266191751E-19"
+        izz="2.29070934201862E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/link_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_1"
+    type="fixed">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link_1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="head_link">
+    <inertial>
+      <origin
+        xyz="0.00141391074823156 0.154153400411302 0.0319615247965447"
+        rpy="0 0 0" />
+      <mass
+        value="1.06050688058811" />
+      <inertia
+        ixx="0.000988622528301436"
+        ixy="1.63588001172832E-06"
+        ixz="-1.26123731066574E-06"
+        iyy="0.0019048575642289"
+        iyz="-1.00980439391852E-05"
+        izz="0.00244077011871566" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/head_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/head_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="head_joint"
+    type="fixed">
+    <origin
+      xyz="0 -0.016499999999998 0.727"
+      rpy="1.5707963267949 0 -3.14159265358979" />
+    <parent
+      link="link_1" />
+    <child
+      link="head_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_link_1">
+    <inertial>
+      <origin
+        xyz="-0.00804831700934291 0.00732093012725854 0.0188728264009675"
+        rpy="0 0 0" />
+      <mass
+        value="0.0727439776968529" />
+      <inertia
+        ixx="3.90800734436557E-05"
+        ixy="1.04834788040779E-07"
+        ixz="-1.03404208618928E-08"
+        iyy="2.66616432713888E-05"
+        iyz="-5.14822538639051E-09"
+        izz="3.48818996867284E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_joint_1"
+    type="revolute">
+    <origin
+      xyz="0.152 0 0.698"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="link_1" />
+    <child
+      link="left_link_1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+  <link
+    name="left_link_2">
+    <inertial>
+      <origin
+        xyz="0.0954999999877959 0.000459012158928324 -0.0206571696046912"
+        rpy="0 0 0" />
+      <mass
+        value="0.116418920121789" />
+      <inertia
+        ixx="1.63704158763392E-05"
+        ixy="2.01436691402007E-07"
+        ixz="-2.01180500703511E-07"
+        iyy="3.82244968314702E-05"
+        iyz="2.9988152560132E-09"
+        izz="3.82244968249054E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.745098039215686 0.737254901960784 0.729411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_joint_2"
+    type="revolute">
+    <origin
+      xyz="-0.021 0 0.054"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="left_link_1" />
+    <child
+      link="left_link_2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+  <link
+    name="left_link_3">
+    <inertial>
+      <origin
+        xyz="0.126413000846171 -5.16886324955779E-05 -0.016180980931746"
+        rpy="0 0 0" />
+      <mass
+        value="0.129290996002868" />
+      <inertia
+        ixx="4.2874125431238E-05"
+        ixy="-8.03374244752849E-11"
+        ixz="-8.8719958423784E-09"
+        iyy="8.44333519427061E-05"
+        iyz="-7.08397852247053E-10"
+        izz="8.42296132718026E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/left_link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_joint_3"
+    type="revolute">
+    <origin
+      xyz="0.191 0.0212 -0.021"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="left_link_2" />
+    <child
+      link="left_link_3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+  <link
+    name="right_link_1">
+    <inertial>
+      <origin
+        xyz="-0.00804831700934283 -0.00732093012725776 0.0188728264009673"
+        rpy="0 0 0" />
+      <mass
+        value="0.0727439776968535" />
+      <inertia
+        ixx="3.90800734436535E-05"
+        ixy="-1.04834788043164E-07"
+        ixz="-1.03404208562577E-08"
+        iyy="2.6661643271389E-05"
+        iyz="5.14822538682703E-09"
+        izz="3.48818996867267E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_joint_1"
+    type="revolute">
+    <origin
+      xyz="-0.151999999999999 0 0.698"
+      rpy="-1.57079632679489 0 1.5707963267949" />
+    <parent
+      link="link_1" />
+    <child
+      link="right_link_1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+  <link
+    name="right_link_2">
+    <inertial>
+      <origin
+        xyz="-0.000459011907525342 0.0954999997578041 0.0206571698622144"
+        rpy="0 0 0" />
+      <mass
+        value="0.116418987286498" />
+      <inertia
+        ixx="3.82245297228206E-05"
+        ixy="-2.01441475338098E-07"
+        ixz="3.00513749231248E-09"
+        iyy="1.6370429616005E-05"
+        iyz="2.01185235148612E-07"
+        izz="3.82245296013526E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.745098039215686 0.737254901960784 0.729411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_joint_2"
+    type="revolute">
+    <origin
+      xyz="-0.0210000000000001 0 0.054"
+      rpy="0 1.5707963267949 0" />
+    <parent
+      link="right_link_1" />
+    <child
+      link="right_link_2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+  <link
+    name="right_link_3">
+    <inertial>
+      <origin
+        xyz="5.16886325167276E-05 -0.126413000846163 -0.0161809947801681"
+        rpy="0 0 0" />
+      <mass
+        value="0.129290996002868" />
+      <inertia
+        ixx="8.4433351942706E-05"
+        ixy="-8.03374241490033E-11"
+        ixz="9.39710218420222E-10"
+        iyy="4.28741254312379E-05"
+        iyz="8.76587057612828E-09"
+        izz="8.42296132718023E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.749019607843137 0.749019607843137 0.749019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://walter/meshes/right_link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_joint_3"
+    type="revolute">
+    <origin
+      xyz="-0.0212 0.191 0.021"
+      rpy="3.1416 1.5708 0" />
+    <parent
+      link="right_link_2" />
+    <child
+      link="right_link_3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159"
+      upper="3.14159"
+      effort="100.0"
+      velocity="10.0" />
+  </joint>
+</robot>
