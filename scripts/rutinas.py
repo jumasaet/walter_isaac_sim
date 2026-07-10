@@ -126,31 +126,131 @@ def saludo_derecho(node):
 
 def menu_loop(node):
     while rclpy.ok():
-        print("\n" + "="*30)
+        print("\n" + "="*40)
         print("🤖 MENÚ DE RUTINAS DE WALTER")
-        print("="*30)
+        print("="*40)
         print("1. Saludo con mano izquierda")
         print("2. Saludo con mano derecha")
-        print("3. Forzar Posición Neutral (0 grados)")
-        print("4. Salir")
-        print("="*30)
+        print("3. Apretón de manos (Derecha)")
+        print("4. T-Pose (Calibración)")
+        print("5. Gesto de presentación / Exposición")
+        print("6. Postura de inspección")
+        print("7. Forzar Posición Neutral (0 grados)")
+        print("8. Salir")
+        print("="*40)
         
-        opcion = input("Elige una opción (1-4): ")
+        opcion = input("Elige una opción (1-8): ")
         
         if opcion == '1':
             saludo_izquierdo(node)
         elif opcion == '2':
             saludo_derecho(node)
         elif opcion == '3':
+            apreton_manos(node)
+        elif opcion == '4':
+            pose_t(node)
+        elif opcion == '5':
+            gesto_presentacion(node)
+        elif opcion == '6':
+            inspeccion_agricola(node)
+        elif opcion == '7':
             print("\n[Rutina] Volviendo suavemente a neutral...")
             node.set_target({name: 0.0 for name in node.joint_names})
             node.wait_for_target()
-        elif opcion == '4':
+        elif opcion == '8':
             print("\nCerrando control. ¡Hasta luego!")
             rclpy.shutdown()
             break
         else:
             print("\n⚠️ Opción no válida. Intenta de nuevo.")
+            
+
+def apreton_manos(node):
+    print("\n[Rutina] Preparando apretón de manos...")
+    # Extiende el brazo derecho al frente (joint_1), codo algo flexionado (joint_3)
+    pose_base = {
+        'left_joint_1' : 0.0,  'left_joint_2' : 0.0, 'left_joint_3' : 0.0,
+        'right_joint_1': 60.0, 'right_joint_2': 0.0, 'right_joint_3': -30.0
+    }
+    node.set_target(pose_base)
+    node.wait_for_target()
+    
+    print("[Rutina] Estrechando la mano...")
+    for _ in range(3):
+        pose_shake = pose_base.copy()
+        
+        # Sube ligeramente el brazo
+        pose_shake['right_joint_1'] = 75.0
+        node.set_target(pose_shake)
+        node.wait_for_target()
+        
+        # Baja ligeramente el brazo
+        pose_shake['right_joint_1'] = 45.0
+        node.set_target(pose_shake)
+        node.wait_for_target()
+
+    print("[Rutina] Volviendo a neutral...")
+    node.set_target({name: 0.0 for name in node.joint_names})
+    node.wait_for_target()
+
+
+def pose_t(node):
+    print("\n[Rutina] Ejecutando T-Pose de calibración...")
+    # Abre los brazos hacia los lados usando joint_2 en negativo
+    pose = {
+        'left_joint_1' : 0.0, 'left_joint_2' : -90.0, 'left_joint_3' : 0.0,
+        'right_joint_1': 0.0, 'right_joint_2': -90.0, 'right_joint_3': 0.0
+    }
+    node.set_target(pose)
+    node.wait_for_target()
+    
+    print("[Rutina] Manteniendo postura por 3 segundos...")
+    time.sleep(3.0)
+    
+    print("[Rutina] Volviendo a neutral...")
+    node.set_target({name: 0.0 for name in node.joint_names})
+    node.wait_for_target()
+
+
+def gesto_presentacion(node):
+    print("\n[Rutina] Iniciando gesto de presentación...")
+    # Levanta el brazo derecho lateralmente y un poco hacia el frente
+    pose_inicio = {
+        'left_joint_1' : 0.0,  'left_joint_2' : 0.0,   'left_joint_3' : 0.0,
+        'right_joint_1': 30.0, 'right_joint_2': -45.0, 'right_joint_3': -20.0
+    }
+    node.set_target(pose_inicio)
+    node.wait_for_target()
+    
+    print("[Rutina] Señalando...")
+    # Hace un barrido lateral suave abriendo más el brazo
+    pose_barrido = pose_inicio.copy()
+    pose_barrido['right_joint_2'] = -100.0
+    node.set_target(pose_barrido)
+    node.wait_for_target()
+    
+    time.sleep(1.5)
+    print("[Rutina] Volviendo a neutral...")
+    node.set_target({name: 0.0 for name in node.joint_names})
+    node.wait_for_target()
+
+
+def inspeccion_agricola(node):
+    print("\n[Rutina] Preparando postura de inspección de objetos...")
+    # Ambos brazos apuntan hacia adelante y abajo, simulando sostener algo o enfocar sensores
+    pose = {
+        'left_joint_1' : 40.0, 'left_joint_2' : -20.0, 'left_joint_3' : -60.0,
+        'right_joint_1': 40.0, 'right_joint_2': -20.0, 'right_joint_3': -60.0
+    }
+    node.set_target(pose)
+    node.wait_for_target()
+    
+    print("[Rutina] Inspeccionando (5 segundos)...")
+    time.sleep(5.0)
+    
+    print("[Rutina] Volviendo a neutral...")
+    node.set_target({name: 0.0 for name in node.joint_names})
+    node.wait_for_target()
 
 def main(args=None):
     rclpy.init(args=args)
